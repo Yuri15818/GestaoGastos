@@ -1,0 +1,90 @@
+<style>
+    body {
+        background: #e3f0fc;
+    }
+    .login-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,50,0.08);
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 32px 28px;
+    }
+    h2 {
+        color: #1565c0;
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    label {
+        color: #1976d2;
+        font-weight: 500;
+        margin-top: 12px;
+    }
+    .form-control {
+        border: 1px solid #90caf9;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        box-shadow: none;
+        transition: border-color 0.2s;
+    }
+    .form-control:focus {
+        border-color: #1976d2;
+        outline: none;
+    }
+    .btn-success {
+        background: #1976d2;
+        border: none;
+        border-radius: 6px;
+        width: 100%;
+        font-weight: 600;
+        color: #fff;
+        transition: background 0.2s;
+    }
+    .btn-success:hover {
+        background: #1565c0;
+    }
+    .cadastro-msg {
+        text-align: center;
+        margin-top: 18px;
+        color: #1976d2;
+        font-size: 1rem;
+    }
+    .cadastro-link {
+        color: #1565c0;
+        text-decoration: underline;
+        font-weight: 600;
+        margin-left: 4px;
+    }
+    .cadastro-link:hover {
+        color: #0d47a1;
+    }
+    .erro-msg {
+        color: #d32f2f;
+        text-align: center;
+        margin-bottom: 12px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    @if (ViewBag.Erro != null)
+    {
+        <p class="erro-msg">@ViewBag.Erro</p>
+    }
+
+    <form asp-action="Login" method="post">
+        <label>Email</label>
+        <input name="email" class="form-control" />
+
+        <label>Senha</label>
+        <input name="senha" type="password" class="form-control" />
+
+        <button type="submit" class="btn btn-success mt-2">Entrar</button>
+    </form>
+    <div class="cadastro-msg">
+        Ainda não tem cadastro?
+        <a class="cadastro-link" asp-controller="Conta" asp-action="Cadastro">Cadastre-se</a>
+    </div>
+</div>

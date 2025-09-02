@@ -1,0 +1,85 @@
+@model GestaoGastos.Models.Usuario
+
+<style>
+    body {
+        background: #e3f0fc;
+    }
+    .cadastro-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,50,0.08);
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 32px 28px;
+    }
+    h2 {
+        color: #1565c0;
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    label {
+        color: #1976d2;
+        font-weight: 500;
+        margin-top: 12px;
+    }
+    .form-control {
+        border: 1px solid #90caf9;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        box-shadow: none;
+        transition: border-color 0.2s;
+    }
+    .form-control:focus {
+        border-color: #1976d2;
+        outline: none;
+    }
+    .btn-primary {
+        background: #1976d2;
+        border: none;
+        border-radius: 6px;
+        width: 100%;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    .btn-primary:hover {
+        background: #1565c0;
+    }
+    .login-msg {
+        text-align: center;
+        margin-top: 18px;
+        color: #1976d2;
+        font-size: 1rem;
+    }
+    .login-link {
+        color: #1565c0;
+        text-decoration: underline;
+        font-weight: 600;
+        margin-left: 4px;
+    }
+    .login-link:hover {
+        color: #0d47a1;
+    }
+</style>
+
+<div class="cadastro-container">
+    <h2>Cadastro</h2>
+    <form asp-action="Cadastro" method="post">
+        <label>Nome</label>
+        <input asp-for="Nome" class="form-control" />
+
+        <label>CPF</label>
+        <input asp-for="CPF" class="form-control" />
+
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+
+        <label>Senha</label>
+        <input asp-for="Senha" type="password" class="form-control" />
+
+        <button type="submit" class="btn btn-primary mt-2">Cadastrar</button>
+    </form>
+    <div class="login-msg">
+        Já possui cadastro?
+        <a class="login-link" asp-controller="Conta" asp-action="Login">Faça login</a>
+    </div>
+</div>
