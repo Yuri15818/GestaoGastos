@@ -218,3 +218,4 @@ C:\Users\Rosemilton\Desktop\GestaoGastos\obj\Debug\net8.0\refint\GestaoGastos.dl
 C:\Users\Rosemilton\Desktop\GestaoGastos\obj\Debug\net8.0\GestaoGastos.pdb
 C:\Users\Rosemilton\Desktop\GestaoGastos\obj\Debug\net8.0\GestaoGastos.genruntimeconfig.cache
 C:\Users\Rosemilton\Desktop\GestaoGastos\obj\Debug\net8.0\ref\GestaoGastos.dll
+C:\Users\Rosemilton\Desktop\GestaoGastos\obj\Debug\net8.0\GestaoGastos.sourcelink.json

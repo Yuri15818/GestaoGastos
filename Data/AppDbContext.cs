@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using GestaoGastos.Models;
+
 namespace GestaoGastos.Data
 {
     public class AppDbContext : DbContext
@@ -11,7 +12,7 @@ namespace GestaoGastos.Data
 
         // Suas tabelas (DbSets)
         public DbSet<Usuario> Usuarios { get; set; }
-        public DbSet<Gasto> Gastos { get; set; }
+
         
     }
 }
