@@ -1,62 +1,72 @@
+@model GestaoGastos.Models.Usuario
+
+@{
+    ViewData["Title"] = "Login";
+}
 <style>
     body {
-        background: #e3f0fc;
+        background: linear-gradient(120deg, #f8fafc 0%, #e3e6f3 100%);
     }
-    .login-container {
+    .login-harmonia {
         background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0,0,50,0.08);
-        max-width: 400px;
-        margin: 40px auto;
-        padding: 32px 28px;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        max-width: 420px;
+        margin: 60px auto 0 auto;
+        padding: 2.5rem 2rem 2rem 2rem;
     }
-    h2 {
-        color: #1565c0;
+    .titulo-harmonia {
+        color: #3a3a6c;
+        font-weight: 700;
+        letter-spacing: 1px;
         text-align: center;
-        margin-bottom: 24px;
+        margin-bottom: 1.5rem;
     }
     label {
-        color: #1976d2;
         font-weight: 500;
+        color: #3a3a6c;
         margin-top: 12px;
     }
     .form-control {
-        border: 1px solid #90caf9;
-        border-radius: 6px;
-        margin-bottom: 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
         box-shadow: none;
+        margin-bottom: 1rem;
         transition: border-color 0.2s;
     }
     .form-control:focus {
-        border-color: #1976d2;
+        border-color: #6c63ff;
         outline: none;
     }
-    .btn-success {
-        background: #1976d2;
+    .btn-harmonia {
+        background: linear-gradient(90deg, #3a3a6c 0%, #6c63ff 100%);
         border: none;
-        border-radius: 6px;
+        border-radius: 10px;
         width: 100%;
         font-weight: 600;
         color: #fff;
-        transition: background 0.2s;
+        padding: 0.75rem 0;
+        margin-top: 0.5rem;
+        transition: background 0.3s;
     }
-    .btn-success:hover {
-        background: #1565c0;
+    .btn-harmonia:hover {
+        background: linear-gradient(90deg, #6c63ff 0%, #3a3a6c 100%);
     }
     .cadastro-msg {
         text-align: center;
         margin-top: 18px;
-        color: #1976d2;
+        color: #6c63ff;
         font-size: 1rem;
     }
     .cadastro-link {
-        color: #1565c0;
+        color: #3a3a6c;
         text-decoration: underline;
         font-weight: 600;
         margin-left: 4px;
+        transition: color 0.2s;
     }
     .cadastro-link:hover {
-        color: #0d47a1;
+        color: #6c63ff;
     }
     .erro-msg {
         color: #d32f2f;
@@ -64,27 +74,67 @@
         margin-bottom: 12px;
         font-weight: 500;
     }
+    .senha-group {
+        position: relative;
+    }
+    .toggle-senha-btn {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        outline: none;
+        height: 32px;
+        width: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 </style>
 
-<div class="login-container">
-    <h2>Login</h2>
-
+<div class="login-harmonia">
+    <h2 class="titulo-harmonia">Login</h2>
     @if (ViewBag.Erro != null)
     {
         <p class="erro-msg">@ViewBag.Erro</p>
     }
-
     <form asp-action="Login" method="post">
         <label>Email</label>
         <input name="email" class="form-control" />
-
         <label>Senha</label>
-        <input name="senha" type="password" class="form-control" />
-
-        <button type="submit" class="btn btn-success mt-2">Entrar</button>
+        <div class="senha-group">
+            <input id="senhaInput" name="senha" type="password" class="form-control" />
+            <button type="button" id="toggleSenha" class="toggle-senha-btn" tabindex="-1" aria-label="Mostrar/ocultar senha">
+                <svg id="eyeIcon" width="22" height="22" fill="none" viewBox="0 0 24 24">
+                    <path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/>
+                    <circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/>
+                </svg>
+            </button>
+        </div>
+        <button type="submit" class="btn btn-harmonia">Entrar</button>
     </form>
     <div class="cadastro-msg">
         Ainda não tem cadastro?
         <a class="cadastro-link" asp-controller="Conta" asp-action="Cadastro">Cadastre-se</a>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const senhaInput = document.getElementById('senhaInput');
+        const toggleSenha = document.getElementById('toggleSenha');
+        const eyeIcon = document.getElementById('eyeIcon');
+        let senhaVisivel = false;
+        toggleSenha.addEventListener('click', function (e) {
+            e.preventDefault();
+            senhaVisivel = !senhaVisivel;
+            senhaInput.type = senhaVisivel ? 'text' : 'password';
+            eyeIcon.innerHTML = senhaVisivel
+                ? '<path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/><line x1="4" y1="4" x2="20" y2="20" stroke="#6c63ff" stroke-width="2"/>'
+                : '<path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/>';
+        });
+    });
+</script>

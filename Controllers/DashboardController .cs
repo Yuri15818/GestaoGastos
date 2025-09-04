@@ -23,7 +23,7 @@ public class DashboardController : Controller
             return RedirectToAction("Resultados");
         }
         
-        return View("Index", model);
+        return View("Resultados", model);
     }
 
     public IActionResult Resultados()
@@ -65,7 +65,7 @@ public class DashboardController : Controller
     {
         // Aqui, você usaria o ID do usuário logado para buscar no banco.
         // string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+
         // Versão de teste, retornando dados fixos para que você possa ver os gráficos.
         return new DadosFinanceirosViewModel
         {
@@ -79,5 +79,6 @@ public class DashboardController : Controller
             OutrasDespesas = 100,
             ParcelasDividas = 0
         };
+        
     }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GestaoGastos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19530625229240e70e8d07d9e8ad829b3a4dd87c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+773f9810c4d681dedbd8828b127876a875761778")]
 [assembly: System.Reflection.AssemblyProductAttribute("GestaoGastos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GestaoGastos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

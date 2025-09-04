@@ -1,85 +1,139 @@
 @model GestaoGastos.Models.Usuario
 
-<style>
-    body {
-        background: #e3f0fc;
-    }
-    .cadastro-container {
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0,0,50,0.08);
-        max-width: 400px;
-        margin: 40px auto;
-        padding: 32px 28px;
-    }
-    h2 {
-        color: #1565c0;
-        text-align: center;
-        margin-bottom: 24px;
-    }
-    label {
-        color: #1976d2;
-        font-weight: 500;
-        margin-top: 12px;
-    }
-    .form-control {
-        border: 1px solid #90caf9;
-        border-radius: 6px;
-        margin-bottom: 12px;
-        box-shadow: none;
-        transition: border-color 0.2s;
-    }
-    .form-control:focus {
-        border-color: #1976d2;
-        outline: none;
-    }
-    .btn-primary {
-        background: #1976d2;
-        border: none;
-        border-radius: 6px;
-        width: 100%;
-        font-weight: 600;
-        transition: background 0.2s;
-    }
-    .btn-primary:hover {
-        background: #1565c0;
-    }
-    .login-msg {
-        text-align: center;
-        margin-top: 18px;
-        color: #1976d2;
-        font-size: 1rem;
-    }
-    .login-link {
-        color: #1565c0;
-        text-decoration: underline;
-        font-weight: 600;
-        margin-left: 4px;
-    }
-    .login-link:hover {
-        color: #0d47a1;
-    }
-</style>
+@{
+    ViewData["Title"] = "Cadastro";
+}
 
-<div class="cadastro-container">
-    <h2>Cadastro</h2>
+
+<div class="cadastro-harmonia">
+    <h2 class="titulo-harmonia">Cadastro</h2>
     <form asp-action="Cadastro" method="post">
-        <label>Nome</label>
+    <div>
+        <label asp-for="Nome"></label>
         <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
 
-        <label>CPF</label>
-        <input asp-for="CPF" class="form-control" />
-
-        <label>Email</label>
+    <div>
+        <label asp-for="Email"></label>
         <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
 
-        <label>Senha</label>
-        <input asp-for="Senha" type="password" class="form-control" />
+    <div>
+        <label asp-for="CPF"></label>
+        <input asp-for="CPF" class="form-control" />
+        <!-- AQUI aparece o erro de CPF duplicado -->
+        <span asp-validation-for="CPF" class="text-danger"></span>
+    </div>
 
-        <button type="submit" class="btn btn-primary mt-2">Cadastrar</button>
-    </form>
+    <div style="position:relative;">
+        <label asp-for="Senha"></label>
+        <input asp-for="Senha" type="password" class="form-control" id="senhaInput" />
+        <span asp-validation-for="Senha" class="text-danger"></span>
+        <button type="button" id="toggleSenha" tabindex="-1" style="position:absolute;top:38px;right:12px;background:none;border:none;padding:0;cursor:pointer;">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/></svg>
+        </button>
+    </div>
+
+    <button type="submit" class="btn btn-harmonia">Cadastrar</button>
+</form>
     <div class="login-msg">
         Já possui cadastro?
         <a class="login-link" asp-controller="Conta" asp-action="Login">Faça login</a>
     </div>
 </div>
+<style>
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const senhaInput = document.getElementById('senhaInput');
+        const toggleSenha = document.getElementById('toggleSenha');
+        const eyeIcon = document.getElementById('eyeIcon');
+        let senhaVisivel = false;
+        toggleSenha.addEventListener('click', function() {
+            senhaVisivel = !senhaVisivel;
+            senhaInput.type = senhaVisivel ? 'text' : 'password';
+            eyeIcon.innerHTML = senhaVisivel
+                ? '<path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/><line x1="4" y1="4" x2="20" y2="20" stroke="#6c63ff" stroke-width="2"/>'
+                : '<path stroke="#6c63ff" stroke-width="2" d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3" stroke="#6c63ff" stroke-width="2"/>';
+        });
+    });
+</script>
+<style>
+    body {
+        background: linear-gradient(120deg, #f8fafc 0%, #e3e6f3 100%);
+    }
+    .cadastro-harmonia {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        max-width: 420px;
+        margin: 60px auto 0 auto;
+        padding: 2.5rem 2rem 2rem 2rem;
+    }
+    .titulo-harmonia {
+        color: #3a3a6c;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    label {
+        font-weight: 500;
+        color: #3a3a6c;
+        margin-top: 12px;
+    }
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        box-shadow: none;
+        margin-bottom: 1rem;
+        transition: border-color 0.2s;
+        font-size: 1.08rem;
+        padding: 0.65rem 0.9rem;
+    }
+    .form-control:focus {
+        border-color: #6c63ff;
+        outline: none;
+    }
+    .btn-harmonia {
+        background: linear-gradient(90deg, #3a3a6c 0%, #6c63ff 100%);
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        font-weight: 600;
+        color: #fff;
+        padding: 0.75rem 0;
+        margin-top: 0.5rem;
+        font-size: 1.08rem;
+        box-shadow: 0 2px 8px rgba(108,99,255,0.08);
+        transition: background 0.3s;
+    }
+    .btn-harmonia:hover {
+        background: linear-gradient(90deg, #6c63ff 0%, #3a3a6c 100%);
+    }
+    .login-msg {
+        text-align: center;
+        margin-top: 18px;
+        color: #6c63ff;
+        font-size: 1rem;
+    }
+    .login-link {
+        color: #3a3a6c;
+        text-decoration: underline;
+        font-weight: 600;
+        margin-left: 4px;
+        transition: color 0.2s;
+    }
+    .login-link:hover {
+        color: #6c63ff;
+    }
+    .text-danger {
+        font-size: 0.98rem;
+        margin-left: 2px;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+</style>

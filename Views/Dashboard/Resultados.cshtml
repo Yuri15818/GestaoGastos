@@ -1,0 +1,17 @@
+
+<canvas id="grafico"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('grafico');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Despesas', 'Sobra'],
+            datasets: [{
+                data: [@Model.Despesas, @Model.RendaLiquida],
+                borderWidth: 1
+            }]
+        }
+    });
+</script>

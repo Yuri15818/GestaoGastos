@@ -4,59 +4,103 @@
     ViewData["Title"] = "Página Inicial";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Gerencie Suas Finanças</h1>
-    <p>Preencha os campos abaixo para começar a gerenciar seus gastos.</p>
-</div>
 
-<hr />
+<style>
+    body {
+        background: linear-gradient(120deg, #f8fafc 0%, #e3e6f3 100%);
+    }
+    .card-harmonia {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        padding: 2.5rem 2rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+    .titulo-harmonia {
+        color: #3a3a6c;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+    .subtitulo-harmonia {
+        color: #6c757d;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+    label {
+        font-weight: 500;
+        color: #3a3a6c;
+    }
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        box-shadow: none;
+        margin-bottom: 1rem;
+    }
+    .btn-primary {
+        background: linear-gradient(90deg, #3a3a6c 0%, #6c63ff 100%);
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        transition: background 0.3s;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #6c63ff 0%, #3a3a6c 100%);
+    }
+</style>
 
-@using (Html.BeginForm("SalvarDados", "Dashboard", FormMethod.Post))
-{
-    @Html.AntiForgeryToken()
-
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label for="RendaMensal">Qual sua renda mensal total?</label>
-                @Html.EditorFor(m => m.RendaMensal, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 5000" } })
-            </div>
-            
-            <h4>Suas Despesas Fixas</h4>
-            <div class="form-group">
-                <label for="AluguelOuPrestacao">Aluguel ou prestação da casa:</label>
-                @Html.EditorFor(m => m.AluguelOuPrestacao, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 1500" } })
-            </div>
-            
-            <div class="form-group">
-                <label for="ContasEssenciais">Contas de água, luz, internet, etc.:</label>
-                @Html.EditorFor(m => m.ContasEssenciais, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 300" } })
-            </div>
+<div class="container">
+    <div class="card-harmonia mx-auto" style="max-width: 900px;">
+        <div class="text-center">
+            <h1 class="display-4 titulo-harmonia">Gerencie Suas Finanças</h1>
+            <p class="subtitulo-harmonia">Preencha os campos abaixo para começar a gerenciar seus gastos.</p>
         </div>
-        
-        <div class="col-md-6">
-            <h4>Suas Despesas Variáveis</h4>
-            <div class="form-group">
-                <label for="Alimentacao">Gasto com alimentação:</label>
-                @Html.EditorFor(m => m.Alimentacao, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 800" } })
+        <hr />
+        @using (Html.BeginForm("SalvarDados", "Dashboard", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="RendaMensal">Qual sua renda mensal total?</label>
+                        @Html.EditorFor(m => m.RendaMensal, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 5000" } })
+                    </div>
+                    <h4 class="mt-4 mb-3" style="color:#6c63ff;font-weight:600;">Despesas Fixas</h4>
+                    <div class="form-group">
+                        <label for="AluguelOuPrestacao">Aluguel ou prestação da casa:</label>
+                        @Html.EditorFor(m => m.AluguelOuPrestacao, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 1500" } })
+                    </div>
+                    <div class="form-group">
+                        <label for="ContasEssenciais">Contas de água, luz, internet, etc.:</label>
+                        @Html.EditorFor(m => m.ContasEssenciais, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 300" } })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h4 class="mt-4 mb-3" style="color:#6c63ff;font-weight:600;">Despesas Variáveis</h4>
+                    <div class="form-group">
+                        <label for="Alimentacao">Gasto com alimentação:</label>
+                        @Html.EditorFor(m => m.Alimentacao, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 800" } })
+                    </div>
+                    <div class="form-group">
+                        <label for="Transporte">Gasto com transporte:</label>
+                        @Html.EditorFor(m => m.Transporte, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 250" } })
+                    </div>
+                    <div class="form-group">
+                        <label for="Lazer">Gasto com lazer e entretenimento:</label>
+                        @Html.EditorFor(m => m.Lazer, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 200" } })
+                    </div>
+                    <div class="form-group">
+                        <label for="OutrasDespesas">Outras despesas e dívidas:</label>
+                        @Html.EditorFor(m => m.OutrasDespesas, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 100" } })
+                    </div>
+                </div>
+                
             </div>
-
-            <div class="form-group">
-                <label for="Transporte">Gasto com transporte:</label>
-                @Html.EditorFor(m => m.Transporte, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 250" } })
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary mt-4">Ver meus Resultados!</button>
             </div>
-            
-            <div class="form-group">
-                <label for="Lazer">Gasto com lazer e entretenimento:</label>
-                @Html.EditorFor(m => m.Lazer, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 200" } })
-            </div>
-            
-            <div class="form-group">
-                <label for="OutrasDespesas">Outras despesas e dívidas:</label>
-                @Html.EditorFor(m => m.OutrasDespesas, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ex: 100" } })
-            </div>
-        </div>
+        }
     </div>
-
-    <button type="submit" class="btn btn-primary mt-4">Ver meus Resultados!</button>
-}
+</div>

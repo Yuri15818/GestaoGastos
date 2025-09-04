@@ -1,53 +1,70 @@
 using GestaoGastos.Data;
 using GestaoGastos.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore; // precisa para usar AnyAsync
+using System.Threading.Tasks;
 using System.Linq;
 
 namespace GestaoGastos.Controllers
 {
-    public class ContaController : Controller   // 1 - herda Controller (helpers de MVC)
+    public class ContaController : Controller
     {
-        private readonly AppDbContext _context;  // 2 - campo para acessar o banco
+        private readonly AppDbContext _context;
 
-        public ContaController(AppDbContext context) // 3 - DI: o contexto é injetado pelo framework
+        public ContaController(AppDbContext context)
         {
             _context = context;
         }
 
         // GET: Cadastro
-        public IActionResult Cadastro()          // 4 - ação GET que mostra a view de cadastro
-        {
-            return View();                       // retorna a view Views/Conta/Cadastro.cshtml
-        }
-
-        [HttpPost]                              // 5 - ação POST para receber o formulário de cadastro
-        public IActionResult Cadastro(Usuario usuario) // model binding: o formulário preenche Usuario
-        {
-            if (ModelState.IsValid)             // 6 - validações dos DataAnnotations do model
-            {
-                _context.Usuarios.Add(usuario); // 7 - adiciona a entidade no contexto
-                _context.SaveChanges();         // 8 - persiste no banco (sincrono aqui)
-                return RedirectToAction("Login"); // 9 - redireciona para o login após cadastro
-            }
-            return View(usuario);               // 10 - se inválido, retorna a view com o model para mostrar erros
-        }
-
-        // GET: Login
-        public IActionResult Login()            // 11 - mostra a view de login
+        public IActionResult Cadastro()
         {
             return View();
         }
 
-        [HttpPost]                              // 12 - recebe o post de login
+        // POST: Cadastro
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cadastro(Usuario usuario)
+        {
+            if (ModelState.IsValid)
+            {
+                // Verifica se já existe um usuário com o mesmo CPF
+                bool cpfExiste = await _context.Usuarios.AnyAsync(u => u.CPF == usuario.CPF);
+
+                if (cpfExiste)
+                {
+                    ModelState.AddModelError("CPF", "Já existe um usuário com este CPF.");
+                    return View(usuario);
+                }
+
+                _context.Add(usuario);
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Login"); // redireciona pro login
+            }
+            return View(usuario);
+        }
+
+        // GET: Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        // POST: Login
+        [HttpPost]
         public IActionResult Login(string email, string senha)
         {
-            var usuario = _context.Usuarios.FirstOrDefault(u => u.Email == email && u.Senha == senha); // 13 - busca usuário (INSEGURO: compara senha em texto)
+            var usuario = _context.Usuarios
+                .FirstOrDefault(u => u.Email == email && u.Senha == senha);
+
             if (usuario != null)
             {
-                TempData["Mensagem"] = $"Bem-vindo, {usuario.Nome}!"; // 14 - mensagem temporária
-                return RedirectToAction("Index", "Home");            // 15 - sucesso -> Home
+                TempData["Mensagem"] = $"Bem-vindo, {usuario.Nome}!";
+                return RedirectToAction("Index", "Home");
             }
-            ViewBag.Erro = "E-mail ou senha inválidos!";             // 16 - mensagem de erro
+
+            ViewBag.Erro = "E-mail ou senha inválidos!";
             return View();
         }
     }
